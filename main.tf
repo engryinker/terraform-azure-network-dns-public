@@ -9,7 +9,7 @@ module "dns_zone" {
 
   name                = each.value.name
   resource_group_name = var.resource_group_name
-  tags                = coalesce(each.value.tags, var.tags)
+  tags                = local.dns_zones_tags[each.key]
   enable_telemetry    = coalesce(each.value.enable_telemetry, var.enable_telemetry)
   cname_records       = each.value.cname_records
   srv_records         = each.value.srv_records
